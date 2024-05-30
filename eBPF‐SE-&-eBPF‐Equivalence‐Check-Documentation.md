@@ -1,4 +1,3 @@
-# eBPF-SE & eBPF-Equivalence-Check Documentation
 This Fork tries to merge changes from ebpf-equivalence-check([EQC](https://github.com/sebymiano/ebpf-equivalence-check)).
 The intent of EQC is to modify SE and to create a tool to compare functionality of any two eBPF-programs utilizing symbolic execution.
 EQC made some changes on top of SE so that the trigger of a symbolic path has changed.
