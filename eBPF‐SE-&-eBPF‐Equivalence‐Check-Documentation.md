@@ -90,6 +90,7 @@ docker run -it simonm65/se-in-docker:stable
 ```
 su simon
 cd ebpf-se
+git checkout stable
 source tool/paths.sh
 ```
 
