@@ -74,10 +74,19 @@ Currently we have these examples (already working):
 * `fluvia` - IPFIX Exporter from the [Fluvia project](https://github.com/nttcom/fluvia/).
 * `hercules` - High speed bulk data transfer application from Network Security Group at ETH Zürich. ([source](https://github.com/netsec-ethz/hercules/))
 * `dae` - proxy from the [daeuniverse project](https://github.com/daeuniverse/dae).
-
-And looking forward to debug these two:
 * `falco` - kernel monitoring agent from the [Falco project](https://github.com/falcosecurity/libs/).
+
+And looking forward to debug:
 * `rakelimit`
+
+*Special Note for falco:*
+Since EQC changed definition of `BPF_MAP_OF_MAPS_INIT` to include a outer map name, each source file in falco need to manually add a parameter when calling this function like:
+```
+From
+BPF_MAP_OF_MAPS_INIT(&ringbuf_maps, &ringbuf_map, "ringbuf_maps", "processor", "ringbuf");
+To
+BPF_MAP_OF_MAPS_INIT(&ringbuf_maps, &ringbuf_map, "ringbuf_outer_maps","ringbuf_maps", "processor", "ringbuf");
+```
 
 The work flow is:
 - Pull Docker Image and Run
